@@ -1,0 +1,2047 @@
+{
+	"info": {
+		"name": "Sistema de Vendas - API REST (AV2)",
+		"description": "Coleção para testar a API do Sistema de Vendas.\n\nSuba a aplicação (porta 8080) e rode as pastas em ordem. Cada requisição já usa o login certo (HTTP Basic) e tem testes automáticos. Os IDs criados são guardados nas variáveis da coleção (produtoId, vendaId, usuarioId).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Produtos",
+			"item": [
+				{
+					"name": "POST - Cadastrar produto (ADMIN)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+									"pm.collectionVariables.set(\"produtoId\", pm.response.json().id);",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/produtos",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"produtos"
+							]
+						},
+						"description": "Cadastra um produto. Retorna 201 e o cabeçalho Location.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"codigo\": \"TEC-900\",\n  \"nome\": \"Teclado Mecânico ABNT2\",\n  \"descricao\": \"Teclado mecânico com switches azuis e iluminação RGB\",\n  \"preco\": 249.9,\n  \"quantidadeEstoque\": 15\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "GET - Listar produtos",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/produtos",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"produtos"
+							]
+						},
+						"description": "ADMIN e VENDEDOR podem listar."
+					}
+				},
+				{
+					"name": "GET - Buscar produtos por nome",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/produtos?nome=mouse",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"produtos"
+							],
+							"query": [
+								{
+									"key": "nome",
+									"value": "mouse"
+								}
+							]
+						},
+						"description": ""
+					}
+				},
+				{
+					"name": "GET - Buscar produto por ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/produtos/{{produtoId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"produtos",
+								"{{produtoId}}"
+							]
+						},
+						"description": ""
+					}
+				},
+				{
+					"name": "PUT - Atualizar produto completo (ADMIN)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/produtos/{{produtoId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"produtos",
+								"{{produtoId}}"
+							]
+						},
+						"description": "",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"codigo\": \"TEC-900\",\n  \"nome\": \"Teclado Mecânico ABNT2 Pro\",\n  \"descricao\": \"Switches marrons, RGB e apoio de pulso\",\n  \"preco\": 299.9,\n  \"quantidadeEstoque\": 20,\n  \"ativo\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "PATCH - Atualizar só o preço (ADMIN)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));",
+									"pm.test(\"Nome preservado\", () => pm.expect(pm.response.json().nome).to.eql(\"Teclado Mecânico ABNT2 Pro\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/produtos/{{produtoId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"produtos",
+								"{{produtoId}}"
+							]
+						},
+						"description": "Só o preço muda; nome, estoque e descrição são preservados.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"preco\": 279.9\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "DELETE - Excluir produto (ADMIN)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 204\", () => pm.response.to.have.status(204));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/produtos/{{produtoId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"produtos",
+								"{{produtoId}}"
+							]
+						},
+						"description": ""
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Vendas",
+			"item": [
+				{
+					"name": "POST - Registrar venda (VENDEDOR)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+									"pm.collectionVariables.set(\"vendaId\", pm.response.json().id);",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/vendas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vendas"
+							]
+						},
+						"description": "O vendedor é o usuário logado. Baixa o estoque e copia o preço dos produtos.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"formaPagamento\": \"PIX\",\n  \"nomeCliente\": \"Carlos Pereira\",\n  \"desconto\": 10.0,\n  \"observacao\": \"Retirada na loja\",\n  \"itens\": [\n    {\n      \"produtoId\": 2,\n      \"quantidade\": 2\n    },\n    {\n      \"produtoId\": 3,\n      \"quantidade\": 1\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "GET - Listar vendas",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/vendas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vendas"
+							]
+						},
+						"description": "O VENDEDOR vê só as próprias; o ADMIN vê todas."
+					}
+				},
+				{
+					"name": "GET - Listar todas as vendas (ADMIN)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/vendas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vendas"
+							]
+						},
+						"description": ""
+					}
+				},
+				{
+					"name": "GET - Buscar venda por ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/vendas/{{vendaId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vendas",
+								"{{vendaId}}"
+							]
+						},
+						"description": ""
+					}
+				},
+				{
+					"name": "PUT - Substituir itens da venda",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/vendas/{{vendaId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vendas",
+								"{{vendaId}}"
+							]
+						},
+						"description": "Devolve o estoque dos itens antigos e baixa o dos novos.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"formaPagamento\": \"CARTAO_CREDITO\",\n  \"nomeCliente\": \"Carlos Pereira\",\n  \"desconto\": 0,\n  \"itens\": [\n    {\n      \"produtoId\": 2,\n      \"quantidade\": 1\n    },\n    {\n      \"produtoId\": 5,\n      \"quantidade\": 1\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "PATCH - Alterar só a observação",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));",
+									"pm.test(\"Forma de pagamento preservada\", () => pm.expect(pm.response.json().formaPagamento).to.eql(\"CARTAO_CREDITO\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/vendas/{{vendaId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vendas",
+								"{{vendaId}}"
+							]
+						},
+						"description": "",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"observacao\": \"Cliente pediu nota fiscal\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "PATCH - Cancelar venda",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));",
+									"pm.test(\"Status CANCELADA\", () => pm.expect(pm.response.json().status).to.eql(\"CANCELADA\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/vendas/{{vendaId}}/cancelar",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vendas",
+								"{{vendaId}}",
+								"cancelar"
+							]
+						},
+						"description": "Status CANCELADA e os itens voltam ao estoque."
+					}
+				},
+				{
+					"name": "DELETE - Excluir venda (ADMIN)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 204\", () => pm.response.to.have.status(204));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/vendas/{{vendaId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vendas",
+								"{{vendaId}}"
+							]
+						},
+						"description": ""
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Usuários",
+			"item": [
+				{
+					"name": "GET - Meus dados (qualquer perfil)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios/me",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios",
+								"me"
+							]
+						},
+						"description": ""
+					}
+				},
+				{
+					"name": "POST - Cadastrar usuário (ADMIN)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+									"pm.collectionVariables.set(\"usuarioId\", pm.response.json().id);",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios"
+							]
+						},
+						"description": "A senha é gravada com BCrypt e não aparece na resposta.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Ana Souza\",\n  \"email\": \"ana@vendas.com\",\n  \"senha\": \"senha123\",\n  \"perfil\": \"VENDEDOR\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "GET - Listar usuários (ADMIN)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios"
+							]
+						},
+						"description": ""
+					}
+				},
+				{
+					"name": "GET - Buscar usuário por ID (ADMIN)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios/{{usuarioId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios",
+								"{{usuarioId}}"
+							]
+						},
+						"description": ""
+					}
+				},
+				{
+					"name": "PUT - Atualizar usuário completo (ADMIN)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios/{{usuarioId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios",
+								"{{usuarioId}}"
+							]
+						},
+						"description": "",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Ana Souza Lima\",\n  \"email\": \"ana@vendas.com\",\n  \"senha\": \"novaSenha1\",\n  \"perfil\": \"VENDEDOR\",\n  \"ativo\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "PATCH - Desativar usuário (ADMIN)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios/{{usuarioId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios",
+								"{{usuarioId}}"
+							]
+						},
+						"description": "Usuário desativado não consegue mais se autenticar (401).",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ativo\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "DELETE - Excluir usuário (ADMIN)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 204\", () => pm.response.to.have.status(204));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios/{{usuarioId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios",
+								"{{usuarioId}}"
+							]
+						},
+						"description": ""
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Erros e regras de negócio",
+			"item": [
+				{
+					"name": "401 - Sem autenticação",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 401\", () => pm.response.to.have.status(401));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/produtos",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"produtos"
+							]
+						},
+						"description": ""
+					}
+				},
+				{
+					"name": "403 - VENDEDOR tentando cadastrar produto",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 403\", () => pm.response.to.have.status(403));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/produtos",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"produtos"
+							]
+						},
+						"description": "",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"codigo\": \"X-1\",\n  \"nome\": \"Teste\",\n  \"preco\": 10,\n  \"quantidadeEstoque\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "403 - VENDEDOR tentando listar usuários",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 403\", () => pm.response.to.have.status(403));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios"
+							]
+						},
+						"description": ""
+					}
+				},
+				{
+					"name": "400 - Campos obrigatórios em branco",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 400\", () => pm.response.to.have.status(400));",
+									"pm.test(\"Lista os campos com erro\", () => pm.expect(pm.response.json().campos.length).to.be.above(0));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/produtos",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"produtos"
+							]
+						},
+						"description": "",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"codigo\": \"\",\n  \"nome\": \"\",\n  \"preco\": -5,\n  \"quantidadeEstoque\": -1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "400 - Forma de pagamento inválida",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 400\", () => pm.response.to.have.status(400));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/vendas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vendas"
+							]
+						},
+						"description": "",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"formaPagamento\": \"BOLETO\",\n  \"itens\": [\n    {\n      \"produtoId\": 1,\n      \"quantidade\": 1\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "400 - Venda sem itens",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 400\", () => pm.response.to.have.status(400));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/vendas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vendas"
+							]
+						},
+						"description": "",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"formaPagamento\": \"PIX\",\n  \"itens\": []\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "404 - Produto inexistente",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 404\", () => pm.response.to.have.status(404));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/produtos/99999",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"produtos",
+								"99999"
+							]
+						},
+						"description": ""
+					}
+				},
+				{
+					"name": "404 - Venda com produto inexistente",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 404\", () => pm.response.to.have.status(404));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/vendas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vendas"
+							]
+						},
+						"description": "",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"formaPagamento\": \"PIX\",\n  \"itens\": [\n    {\n      \"produtoId\": 99999,\n      \"quantidade\": 1\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "422 - Código de produto duplicado",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 422\", () => pm.response.to.have.status(422));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/produtos",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"produtos"
+							]
+						},
+						"description": "",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"codigo\": \"MOU-001\",\n  \"nome\": \"Mouse repetido\",\n  \"preco\": 10,\n  \"quantidadeEstoque\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "422 - Estoque insuficiente",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 422\", () => pm.response.to.have.status(422));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/vendas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vendas"
+							]
+						},
+						"description": "",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"formaPagamento\": \"PIX\",\n  \"itens\": [\n    {\n      \"produtoId\": 6,\n      \"quantidade\": 9999\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "422 - Desconto maior que o subtotal",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 422\", () => pm.response.to.have.status(422));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/vendas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vendas"
+							]
+						},
+						"description": "",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"formaPagamento\": \"PIX\",\n  \"desconto\": 99999,\n  \"itens\": [\n    {\n      \"produtoId\": 2,\n      \"quantidade\": 1\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "Preparação - Venda do João",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+									"pm.collectionVariables.set(\"vendaJoaoId\", pm.response.json().id);",
+									"pm.test(\"Resposta sem senha\", () => pm.expect(pm.response.text()).to.not.include(\"\\\"senha\\\"\"));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/vendas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vendas"
+							]
+						},
+						"description": "",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"formaPagamento\": \"DINHEIRO\",\n  \"itens\": [\n    {\n      \"produtoId\": 2,\n      \"quantidade\": 1\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "403 - Maria tentando ver a venda do João",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 403\", () => pm.response.to.have.status(403));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedor2Email}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedor2Senha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/vendas/{{vendaJoaoId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vendas",
+								"{{vendaJoaoId}}"
+							]
+						},
+						"description": ""
+					}
+				},
+				{
+					"name": "403 - VENDEDOR tentando excluir venda",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 403\", () => pm.response.to.have.status(403));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{vendedorEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{vendedorSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/vendas/{{vendaJoaoId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vendas",
+								"{{vendaJoaoId}}"
+							]
+						},
+						"description": ""
+					}
+				},
+				{
+					"name": "422 - Excluir produto que já foi vendido",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 422\", () => pm.response.to.have.status(422));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/produtos/2",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"produtos",
+								"2"
+							]
+						},
+						"description": ""
+					}
+				},
+				{
+					"name": "422 - Admin excluindo o próprio usuário",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 422\", () => pm.response.to.have.status(422));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios",
+								"1"
+							]
+						},
+						"description": ""
+					}
+				},
+				{
+					"name": "Limpeza - Excluir a venda do João (ADMIN)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status 204\", () => pm.response.to.have.status(204));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{adminEmail}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{adminSenha}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/vendas/{{vendaJoaoId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"vendas",
+								"{{vendaJoaoId}}"
+							]
+						},
+						"description": ""
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080"
+		},
+		{
+			"key": "adminEmail",
+			"value": "admin@vendas.com"
+		},
+		{
+			"key": "adminSenha",
+			"value": "admin123"
+		},
+		{
+			"key": "vendedorEmail",
+			"value": "joao@vendas.com"
+		},
+		{
+			"key": "vendedorSenha",
+			"value": "vendedor123"
+		},
+		{
+			"key": "vendedor2Email",
+			"value": "maria@vendas.com"
+		},
+		{
+			"key": "vendedor2Senha",
+			"value": "vendedor123"
+		},
+		{
+			"key": "produtoId",
+			"value": ""
+		},
+		{
+			"key": "vendaId",
+			"value": ""
+		},
+		{
+			"key": "usuarioId",
+			"value": ""
+		},
+		{
+			"key": "vendaJoaoId",
+			"value": ""
+		}
+	]
+}
